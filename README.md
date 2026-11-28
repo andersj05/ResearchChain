@@ -1,12 +1,26 @@
+<div align="center">
+
 # ResearchChain
 
-ResearchChain is a local workbench for financial researchers. Bring a chart or a market observation, ask a team of agents to test competing explanations, and decide what the evidence supports publishing.
+[![CI on main](https://github.com/andersj05/ResearchChain/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/andersj05/ResearchChain/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
+[![Node.js 24](https://img.shields.io/badge/Node.js-24-417E38?logo=nodedotjs&logoColor=white)](.node-version)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](apps/api/pyproject.toml)
+[![pnpm 11.24.0](https://img.shields.io/badge/pnpm-11.24.0-9A6500?logo=pnpm&logoColor=white)](package.json)
+[![uv 0.12.5 or later](https://img.shields.io/badge/uv-0.12.5%2B-6136A5?logo=uv&logoColor=white)](docs/development.md#prerequisites-and-setup)
+[![Docker Compose](https://img.shields.io/badge/Docker-Compose-1769AA?logo=docker&logoColor=white)](compose.yaml)
+[![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18-416883?logo=postgresql&logoColor=white)](compose.yaml)
+
+**A local workbench for financial research**
+
+[Follow a study](#follow-a-study) · [Run locally](#run-locally) · [Build a workflow](#build-a-workflow) · [Documentation](docs/README.md)
+
+</div>
+
+Start with a chart, a release, or a conversation. Give the research team a thesis to test, inspect the evidence behind its findings, and decide what belongs in the report.
 
 [![Study methodology. You can commission or park a thesis, send findings back for a follow-up test at an expert check-in, and make an editorial judgment before the report.](docs/screenshots/methodology.png)](docs/screenshots/methodology.png)
 
-_At the expert check-in, you and the lead weigh the findings. Your answer can send the team back for another test before the editor sees a draft._
-
-[Follow a sample study](#follow-a-study) · [Try the local demo](#run-locally) · [Build your own agent](#build-a-workflow) · [Explore the codebase](#inside-the-repository)
+_Study methodology. At the expert check-in, you can send the team back for another test before the editor drafts the report._
 
 ## Follow a study
 
@@ -25,14 +39,7 @@ _The live study view shows the team’s assignments alongside the selected resea
 
 ## Run locally
 
-[![Node.js 24](https://img.shields.io/badge/Node.js-24-417E38?logo=nodedotjs&logoColor=white)](.node-version)
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](apps/api/pyproject.toml)
-[![pnpm 11.24.0](https://img.shields.io/badge/pnpm-11.24.0-9A6500?logo=pnpm&logoColor=white)](package.json)
-[![uv 0.12.5 or later](https://img.shields.io/badge/uv-0.12.5%2B-6136A5?logo=uv&logoColor=white)](docs/development.md#prerequisites-and-setup)
-[![Docker Compose](https://img.shields.io/badge/Docker-Compose-1769AA?logo=docker&logoColor=white)](compose.yaml)
-[![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18-416883?logo=postgresql&logoColor=white)](compose.yaml)
-
-Install Git, Node.js 24, and uv 0.12.5 or later. Start Docker with Compose enabled. The setup uses uv to install Python 3.12 if needed and Docker to run PostgreSQL.
+**Before you start**, install Git, Node.js 24, uv 0.12.5 or later, and Docker with Compose. Start Docker. The setup uses uv to install Python 3.12 if needed and Docker to run PostgreSQL.
 
 ```sh
 git clone https://github.com/andersj05/ResearchChain.git
@@ -44,7 +51,13 @@ pnpm db:migrate
 pnpm dev
 ```
 
-Leave `pnpm dev` running. In a second terminal in the same directory, run `pnpm access:login`. It opens a private, single-use sign-in link in your browser. The workbench runs at `http://127.0.0.1:3000`. [Setup guide](docs/development.md) · [Sign-in help](docs/owner-access.md)
+Leave the development server running. Open a second terminal in the same directory to sign in.
+
+```sh
+pnpm access:login
+```
+
+This opens a private, single-use link to the local workbench at `http://127.0.0.1:3000`. [Setup guide](docs/development.md) · [Sign-in help](docs/owner-access.md)
 
 ### Try the no-model demo
 
@@ -58,7 +71,11 @@ For live research, connect an eligible ChatGPT plan and set up the worker’s an
 
 ## Build a workflow
 
-In **Workflows → New agent**, start with a blank graph. For a thesis-review agent, add a model prompt to draft the thesis, a human review to record your objection, and a second prompt to revise the draft. Connect the first prompt’s text and the reviewer’s feedback to the revision step so it receives both.
+To build a thesis-review agent, open **Workflows → New agent** and start with a blank graph.
+
+1. **Draft the thesis.** Add a model prompt with your research question and the evidence you want it to consider.
+2. **Record your objection.** Add a human review where you can challenge the draft or ask for a different test.
+3. **Revise the draft.** Add a second prompt. Connect the first prompt’s text and the reviewer’s feedback to it so the model receives both.
 
 Choose the model, sources, and execution limits for your experiment. Save a revision and run it. **Iterate from this run** restores the workflow and inputs into the editor so you can change one instruction, run it again, and compare the two outputs.
 
@@ -79,8 +96,6 @@ Choose the model, sources, and execution limits for your experiment. Save a revi
 [Architecture](docs/architecture.md) · [Workflow editor reference](docs/workflow-editor.md) · [Documentation index](docs/README.md)
 
 ## Contributing
-
-[![CI on main](https://github.com/andersj05/ResearchChain/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/andersj05/ResearchChain/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
 
 Branch from `dev` and open a pull request back to `dev`. Use synthetic examples in public issues, screenshots, and test fixtures. CI checks formatting, lint, types, the API contract, the production build, and backend and browser tests. [Contribution guide](CONTRIBUTING.md) · [Issues](https://github.com/andersj05/ResearchChain/issues)
 
