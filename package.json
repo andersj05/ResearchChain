@@ -45,7 +45,7 @@
     "usage": "uv run --project apps/api python -m researchchain.usage"
   },
   "devDependencies": {
-    "concurrently": "10.0.7",
+    "concurrently": "10.1.0",
     "openapi-typescript": "7.13.0",
     "prettier": "3.10.1"
   }
